@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LaTrace Map SDK — démo basique</title>
+    <style>
+      :root { color-scheme: light; }
+      html, body { height: 100%; margin: 0; font: 14px system-ui, sans-serif; }
+      #app { display: grid; grid-template-rows: auto 1fr; height: 100%; }
+
+      /* All POC styles are scoped to #app > header so the SDK's own button +
+         aria-pressed + hover styles aren't accidentally overridden. */
+      #app > header {
+        padding: 12px 16px;
+        background: #0d1d27;
+        color: white;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+        box-sizing: border-box;
+      }
+      #app > header h1 { margin: 0; font-size: 16px; font-weight: 600; }
+      #app > header .group { display: flex; gap: 6px; flex-wrap: wrap; }
+      #app > header button {
+        background: #1f4ed8; color: white; border: 0; padding: 6px 10px;
+        border-radius: 4px; cursor: pointer; font: inherit; box-sizing: border-box;
+      }
+      #app > header button[aria-pressed="true"] { background: #d1f453; color: #0d1d27; }
+      #app > header button:hover { filter: brightness(1.1); }
+
+      #map { width: 100%; height: 100%; }
+      #log {
+        position: absolute; bottom: 12px; left: 12px;
+        background: rgba(13, 29, 39, 0.85); color: #d1f453;
+        padding: 8px 12px; border-radius: 6px; font-family: ui-monospace, monospace;
+        font-size: 12px; max-width: 50ch; max-height: 30vh; overflow: auto;
+        z-index: 5; box-sizing: border-box;
+      }
+      #details {
+        position: absolute; top: 12px; left: 12px;
+        background: white; padding: 10px 12px; border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.16); font-size: 13px;
+        max-width: 28ch; display: none; z-index: 5; box-sizing: border-box;
+      }
+      #details strong { display: block; margin-bottom: 4px; }
+
+      /* Mobile responsive: compact buttons, log at bottom doesn't take 30vh. */
+      @media (max-width: 768px) {
+        #app > header { padding: 8px 10px; gap: 6px; }
+        #app > header h1 { font-size: 13px; flex: 1 1 100%; }
+        #app > header button { padding: 4px 8px; font-size: 12px; }
+        #log { max-height: 20vh; max-width: 60vw; font-size: 11px; padding: 6px 8px; }
+        #details { max-width: 60vw; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>LaTrace Map SDK — démo basique</h1>
+        <div class="group">
+          <button data-action="toggle-track">Tracé GPX</button>
+          <button data-action="toggle-typed">POI typés</button>
+          <button data-action="toggle-shapes">Formes</button>
+          <button data-action="fit-paris">Recentrer Paris</button>
+          <button data-action="fly-marseille">→ Marseille</button>
+          <button data-action="locate">Ma position</button>
+          <button data-action="clear-active">Effacer sélection</button>
+        </div>
+      </header>
+      <div style="position: relative;">
+        <div id="map"></div>
+        <div id="details"></div>
+        <pre id="log">Prêt — tout le reste est dans le MapNav (bas-droite).</pre>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

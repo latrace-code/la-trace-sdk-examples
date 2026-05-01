@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LaTrace Map SDK — tracking trip</title>
+    <style>
+      :root { color-scheme: light; }
+      html, body { height: 100%; margin: 0; font: 14px system-ui, sans-serif; }
+      #app {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        height: 100%;
+      }
+      #app > header {
+        padding: 12px 16px;
+        background: #0d1d27;
+        color: white;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      #app > header h1 { margin: 0; font-size: 16px; font-weight: 600; }
+      #app > header .group { display: flex; gap: 8px; align-items: center; }
+      #app > header button,
+      #app > header input[type="range"] {
+        font: inherit;
+        padding: 6px 10px;
+        border: 0;
+        border-radius: 4px;
+        background: #1f4ed8;
+        color: white;
+        cursor: pointer;
+      }
+      #app > header input[type="range"] { padding: 0; flex: 1; max-width: 240px; cursor: grab; }
+      #app > header label { display: flex; gap: 8px; align-items: center; opacity: 0.85; }
+      #map { width: 100%; height: 100%; }
+      #stats {
+        position: absolute;
+        bottom: 12px;
+        left: 12px;
+        background: rgba(13, 29, 39, 0.85);
+        color: #d1f453;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-family: ui-monospace, monospace;
+        font-size: 12px;
+        z-index: 5;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>Tracking trip</h1>
+        <div class="group">
+          <button data-action="play">▶ Play</button>
+          <button data-action="pause">⏸ Pause</button>
+          <button data-action="restart">↺ Restart</button>
+        </div>
+        <label>
+          progress
+          <input type="range" min="0" max="1000" value="0" data-action="seek" />
+        </label>
+      </header>
+      <div style="position: relative;">
+        <div id="map"></div>
+        <pre id="stats">— · — km</pre>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
